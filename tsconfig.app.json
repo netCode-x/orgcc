@@ -24,6 +24,7 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
+
     /*路径别名*/
     "baseUrl": "./",
     "ignoreDeprecations": "6.0",
