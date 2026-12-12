@@ -36,10 +36,7 @@ export default function Home() {
                     这里是我关于前端开发、工程化与个人成长的一些笔记，目前共 {posts.length} 篇。
                 </p>
             </section>
-
-            {/* 2. 改为驼峰：homeToolbar */}
             <section className={styles.homeToolbar}>
-                {/* 3. 改为驼峰：homeSearch */}
                 <input
                     className={styles.homeSearch}
                     type="search"
