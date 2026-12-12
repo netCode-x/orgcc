@@ -1,0 +1,30 @@
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px 20px;
+    font-size: 0.86rem;
+    color: var(--text-soft);
+
+    p { margin: 0; }
+  }
+
+  &__links {
+    display: flex;
+    gap: 18px;
+
+    a {
+      transition: color $transition;
+      &:hover { color: var(--primary); }
+    }
+  }
+
+  @include sm-down {
+    &__inner { flex-direction: column; }
+  }
+}

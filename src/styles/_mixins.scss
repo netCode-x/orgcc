@@ -1,0 +1,16 @@
+@use './variables' as *;
+
+@mixin sm-down {
+  @media (max-width: #{$bp-sm - 1px}) { @content; }
+}
+
+@mixin md-up {
+  @media (min-width: $bp-md) { @content; }
+}
+
+// 通用卡片样式
+@mixin card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: $radius;
+}
