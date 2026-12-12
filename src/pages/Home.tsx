@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import PostCard from '@/components/PostCard';
 import { posts } from '@/data/posts';
-import './Home.scss';
+import styles from '@/pages/Home.module.scss';
 
 export default function Home() {
     const [keyword, setKeyword] = useState('');
@@ -27,37 +27,42 @@ export default function Home() {
     }, [keyword, activeTag]);
 
     return (
-        <div className="container home">
-            <section className="home__hero">
-                <p className="home__hello">👋 Hi，我是 Alex</p>
-                <h1 className="home__title">记录思考，分享代码</h1>
-                <p className="home__desc">
+        <div className={`container ${styles.home}`}>
+            {/* 1. 全部改为驼峰：homeHero, homeHello, homeTitle, homeDesc */}
+            <section className={styles.homeHero}>
+                <p className={styles.homeHello}>👋 Hi，我是 Alex</p>
+                <h1 className={styles.homeTitle}>记录思考，分享代码</h1>
+                <p className={styles.homeDesc}>
                     这里是我关于前端开发、工程化与个人成长的一些笔记，目前共 {posts.length} 篇。
                 </p>
             </section>
 
-            <section className="home__toolbar">
+            {/* 2. 改为驼峰：homeToolbar */}
+            <section className={styles.homeToolbar}>
+                {/* 3. 改为驼峰：homeSearch */}
                 <input
-                    className="home__search"
+                    className={styles.homeSearch}
                     type="search"
                     placeholder="搜索标题、摘要或标签…"
                     value={keyword}
                     onChange={e => setKeyword(e.target.value)}
                 />
 
-                <div className="home__tags">
+                {/* 4. 改为驼峰：homeTags */}
+                <div className={styles.homeTags}>
                     <button
                         type="button"
-                        className={activeTag === null ? 'home__tag is-active' : 'home__tag'}
+                        className={activeTag === null ? `${styles.homeTag} ${styles.isActive}` : styles.homeTag}
                         onClick={() => setActiveTag(null)}
                     >
                         全部
                     </button>
+
                     {allTags.map(tag => (
                         <button
                             key={tag}
                             type="button"
-                            className={activeTag === tag ? 'home__tag is-active' : 'home__tag'}
+                            className={activeTag === tag ? `${styles.homeTag} ${styles.isActive}` : styles.homeTag}
                             onClick={() => setActiveTag(activeTag === tag ? null : tag)}
                         >
                             #{tag}
@@ -66,11 +71,12 @@ export default function Home() {
                 </div>
             </section>
 
-            <section className="home__list">
+            {/* 7. 改为驼峰：homeList, homeEmpty */}
+            <section className={styles.homeList}>
                 {filteredPosts.length > 0 ? (
                     filteredPosts.map(post => <PostCard key={post.slug} post={post} />)
                 ) : (
-                    <p className="home__empty">没有找到匹配的文章，换个关键词试试～</p>
+                    <p className={styles.homeEmpty}>没有找到匹配的文章，换个关键词试试～</p>
                 )}
             </section>
         </div>

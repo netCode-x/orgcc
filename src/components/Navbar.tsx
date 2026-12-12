@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { useTheme } from '@/context/ThemeContext';
-import './Navbar.scss';
+import styles from  '@/components/Navbar.module.scss';
 
 const links = [
     { to: '/', label: '首页', end: true },
@@ -11,20 +11,20 @@ export default function Navbar() {
     const { theme, toggleTheme } = useTheme();
 
     return (
-        <header className="navbar">
-            <nav className="container navbar__inner">
-                <NavLink to="/" className="navbar__logo">
+        <header className={styles.navbar}>
+            <nav className={`container ${styles['navbar__inner']}`}>
+                <NavLink to="/" className={styles.navbar__logo}>
                     Alex<span>.dev</span>
                 </NavLink>
 
-                <div className="navbar__links">
+                <div className={styles.navbar__links}>
                     {links.map(link => (
                         <NavLink
                             key={link.to}
                             to={link.to}
                             end={link.end}
                             className={({ isActive }) =>
-                                isActive ? 'navbar__link active' : 'navbar__link'
+                                isActive ? `${styles['navbar__link']} ${styles.active}` : styles['navbar__link']
                             }
                         >
                             {link.label}
@@ -32,7 +32,7 @@ export default function Navbar() {
                     ))}
                     <button
                         type="button"
-                        className="navbar__theme"
+                        className={styles.navbar__theme}
                         onClick={toggleTheme}
                         aria-label="切换主题"
                         title={theme === 'light' ? '切换到暗色模式' : '切换到亮色模式'}

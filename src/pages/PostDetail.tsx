@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { posts } from '@/data/posts';
 import { formatDate } from '@/utils/format';
-import './PostDetail.scss';
+import styles from  '@/pages/PostDetail.module.scss';
 
 export default function PostDetail() {
     const { slug } = useParams<{ slug: string }>();
@@ -20,30 +20,30 @@ export default function PostDetail() {
     }
 
     return (
-        <article className="container post-detail">
-            <header className="post-detail__header">
-                <Link to="/" className="post-detail__back">← 返回列表</Link>
+        <article className={`container ${styles['postDetail']}`}>
+            <header className={styles.postDetail__header}>
+                <Link to="/" className={styles.postDetail__back}>← 返回列表</Link>
 
-                <h1 className="post-detail__title">{post.title}</h1>
+                <h1 className={styles.postDetail__title}>{post.title}</h1>
 
-                <div className="post-detail__meta">
+                <div className={styles.postDetail__meta}>
                     <time dateTime={post.date}>{formatDate(post.date)}</time>
                     <span aria-hidden="true">·</span>
                     <span>{post.readingTime} 分钟阅读</span>
                 </div>
 
-                <ul className="post-detail__tags">
+                <ul className={styles.postDetail__tags}>
                     {post.tags.map(tag => (
                         <li key={tag}>#{tag}</li>
                     ))}
                 </ul>
             </header>
 
-            <div className="markdown-body">
+            <div className={styles.postDetail__back}>
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
             </div>
 
-            <footer className="post-detail__footer">
+            <footer className={styles.postDetail__footer}>
                 <Link to="/" className="btn">← 返回文章列表</Link>
             </footer>
         </article>

@@ -2,9 +2,10 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+}
 
-  &__main {
-    flex: 1;
-    padding: 40px 0 72px;
-  }
+// 改为驼峰命名
+.layoutMain {
+  flex: 1;
+  padding: 40px 0 72px;
 }
