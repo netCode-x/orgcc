@@ -1,34 +1,44 @@
 .footer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-soft);
+  border-top: none;
+  background: #16181d;
+  color: #ffffff;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
 }
 
-// 改为驼峰命名
 .footerInner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 24px 20px;
-  font-size: 0.86rem;
-  color: var(--text-soft);
 
-  p { margin: 0; }
+  padding: 56px 20px;
+
+  font-size: 0.95rem;
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+  }
 }
 
 .footerLinks {
   display: flex;
-  gap: 18px;
+  gap: 32px;
 
   a {
-    transition: color $transition;
-    &:hover { color: var(--primary); }
+    color: #ffffff;
+    font-weight: 500;
+    transition: opacity $transition;
+
+    &:hover {
+      opacity: 0.7;
+    }
   }
 }
 
-// 媒体查询里也要改
 @include sm-down {
   .footerInner {
     flex-direction: column;
+    padding: 36px 20px;
   }
 }

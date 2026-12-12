@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Navbar from './Navbar';
-import Footer from './Footer';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import styles from  '@/components/Layout.module.scss';
 
 export default function Layout() {
@@ -15,7 +15,7 @@ export default function Layout() {
     return (
         <div className={styles.layout}>
             <Navbar />
-            <main className={styles.layout__main}>
+            <main className={styles.layoutMain}>
                 <Outlet />
             </main>
             <Footer />

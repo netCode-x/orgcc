@@ -28,7 +28,6 @@ export default function Home() {
 
     return (
         <div className={`container ${styles.home}`}>
-            {/* 1. 全部改为驼峰：homeHero, homeHello, homeTitle, homeDesc */}
             <section className={styles.homeHero}>
                 <p className={styles.homeHello}>👋 Hi，我是 Alex</p>
                 <h1 className={styles.homeTitle}>记录思考，分享代码</h1>
@@ -45,7 +44,6 @@ export default function Home() {
                     onChange={e => setKeyword(e.target.value)}
                 />
 
-                {/* 4. 改为驼峰：homeTags */}
                 <div className={styles.homeTags}>
                     <button
                         type="button"
