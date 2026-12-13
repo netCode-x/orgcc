@@ -12,7 +12,7 @@ export default function Navbar() {
 
     return (
         <header className={styles.navbar}>
-            <nav className={`container ${styles['navbar__inner']}`}>
+            <nav className={`container ${styles.navbar__inner}`}>
                 <NavLink to="/" className={styles.navbar__logo}>
                     Alex<span>.dev</span>
                 </NavLink>

@@ -39,7 +39,7 @@ export default function PostDetail() {
                 </ul>
             </header>
 
-            <div className={styles.postDetailBack}>
+            <div className={styles.markdownBody}>
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
             </div>
 

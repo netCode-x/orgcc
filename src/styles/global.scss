@@ -63,3 +63,14 @@ img { max-width: 100%; display: block; }
   transition: opacity $transition;
   &:hover { opacity: 0.85; }
 }
+::selection {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+/* 针对代码块和 Markdown 区域特别处理 */
+.markdownBody ::selection,
+.markdownBody pre ::selection,
+.markdownBody code ::selection {
+  background: transparent !important;
+}
