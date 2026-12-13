@@ -6,67 +6,210 @@
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--border);
+}
 
-  &__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-  }
+/* 去掉嵌套，全部改为平铺驼峰 */
+.navbarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 左右两端对齐的关键 */
+  height: 64px;
+}
 
-  &__logo {
-    font-weight: 700;
-    font-size: 1.15rem;
-    letter-spacing: -0.02em;
+.navbarLogo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
 
-    span { color: var(--primary); }
-  }
+  span { color: var(--primary); }
+}
 
-  &__links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+.navbarLinks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  &__link {
-    padding: 8px 14px;
-    border-radius: $radius-sm;
-    font-size: 0.94rem;
-    color: var(--text-soft);
-    transition: color $transition, background-color $transition;
+.navbarLink {
+  padding: 8px 14px;
+  border-radius: $radius-sm;
+  font-size: 0.94rem;
+  color: var(--text-soft);
+  transition: color $transition, background-color $transition;
 
-    &:hover {
-      color: var(--text);
-      background: var(--bg-soft);
-    }
-
-    &.active {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-  }
-
-  &__theme {
-    width: 38px;
-    height: 38px;
-    margin-left: 8px;
-    display: grid;
-    place-items: center;
-    font-size: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    background: transparent;
+  &:hover {
     color: var(--text);
-    cursor: pointer;
-    transition: background-color $transition, transform $transition;
+    background: var(--bg-soft);
+  }
 
-    &:hover {
-      background: var(--bg-soft);
-      transform: rotate(18deg);
+  &.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+.navbarTheme {
+  width: 38px;
+  height: 38px;
+  margin-left: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color $transition, transform $transition;
+
+  &:hover {
+    background: var(--bg-soft);
+    transform: rotate(18deg);
+  }
+
+  /* ======== 新增的登录相关样式（必须放在顶层，不能嵌套在 .navbar 下） ======== */
+  .loginBtn {
+    padding: 8px 16px;
+    margin-left: 8px;
+    border-radius: $radius-sm;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: opacity $transition;
+    font-weight: 500;
+
+    &:hover { opacity: 0.85; }
+  }
+
+  .userInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+
+    /* 用户名带点颜色 */
+    span {
+      color: var(--primary);
     }
   }
 
-  @include sm-down {
-    &__link { padding: 8px 10px; font-size: 0.88rem; }
+  .logoutBtn {
+    background: transparent;
+    border: none;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 4px;
+    transition: color $transition;
+
+    &:hover { color: #e53e3e; }
   }
+
+  /* 响应式 */
+  @include sm-down {
+    .navbarLink { padding: 8px 10px; font-size: 0.88rem; }
+    .loginBtn { padding: 6px 12px; font-size: 0.85rem; }
+  }
+
+}
+/* ======== 用户下拉菜单样式 ======== */
+.userDropdown {
+  position: relative; /* 必须要有这个，作为下拉菜单的定位基准 */
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  z-index: 100;
+}
+
+.userBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: $radius-sm;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all $transition;
+
+  &:hover, &.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .arrow {
+    font-size: 0.7rem;
+    transition: transform $transition;
+  }
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; /* 👈 核心修改：改为 left: 0，让菜单与按钮左对齐 */
+
+  /* 如果希望右对齐，可以使用 right: 0; */
+  /* 如果需要居中，可以使用 left: 50%; transform: translateX(-50%); 但要注意父元素宽度 */
+
+  width: 160px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.05); /* 加深阴影 */
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000; /* 确保在最上层 */
+  animation: dropDown 0.2s ease-out forwards;
+
+  /* 彻底重置内部按钮的浏览器默认样式 */
+  button {
+    all: unset; /* 👈 核心修改：彻底清除浏览器自带的所有按钮样式 */
+    box-sizing: border-box;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    color: var(--text);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color $transition, color $transition;
+
+    &:hover {
+      background: var(--bg-soft);
+      color: var(--primary);
+    }
+  }
+
+  .logoutText {
+    color: #e53e3e;
+    &:hover {
+      background: rgba(229, 62, 62, 0.1) !important;
+      color: #e53e3e !important;
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 6px 0;
+  }
+}
+
+@keyframes dropDown {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }

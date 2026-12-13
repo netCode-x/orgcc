@@ -1,0 +1,135 @@
+.admin {
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 40px;
+  margin: 30px auto 60px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  max-width: 900px; /* 后台稍微宽一点 */
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+
+  h1 { margin: 0; font-size: 1.5rem; }
+}
+
+/* 列表表格样式 */
+.tableContainer {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--bg-soft);
+    font-weight: 600;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+  }
+
+  td {
+    font-size: 0.95rem;
+  }
+
+  .titleCell {
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+
+    button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--primary);
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background $transition;
+
+      &:hover { background: var(--primary-soft); }
+    }
+
+    .deleteBtn {
+      color: #e53e3e;
+      &:hover { background: rgba(229, 62, 62, 0.1); }
+    }
+  }
+}
+
+/* 编辑表单样式 */
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color $transition;
+
+    &:focus { border-color: var(--primary); }
+  }
+
+  textarea {
+    resize: vertical;
+    line-height: 1.6;
+  }
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.cancelBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  padding: 8px 16px;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  transition: all $transition;
+
+  &:hover {
+    background: var(--bg-soft);
+    color: var(--text);
+  }
+}
