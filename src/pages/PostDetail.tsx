@@ -20,30 +20,30 @@ export default function PostDetail() {
     }
 
     return (
-        <article className={`container ${styles['postDetail']}`}>
-            <header className={styles.postDetail__header}>
-                <Link to="/" className={styles.postDetail__back}>← 返回列表</Link>
+        <article className={`container ${styles.postDetail}`}>
+            <header className={styles.postDetailHeader}>
+                <Link to="/" className={styles.postDetailBack}>← 返回列表</Link>
 
-                <h1 className={styles.postDetail__title}>{post.title}</h1>
+                <h1 className={styles.postDetailTitle}>{post.title}</h1>
 
-                <div className={styles.postDetail__meta}>
+                <div className={styles.postDetailMeta}>
                     <time dateTime={post.date}>{formatDate(post.date)}</time>
                     <span aria-hidden="true">·</span>
                     <span>{post.readingTime} 分钟阅读</span>
                 </div>
 
-                <ul className={styles.postDetail__tags}>
+                <ul className={styles.postDetailTags}>
                     {post.tags.map(tag => (
                         <li key={tag}>#{tag}</li>
                     ))}
                 </ul>
             </header>
 
-            <div className={styles.postDetail__back}>
+            <div className={styles.postDetailBack}>
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
             </div>
 
-            <footer className={styles.postDetail__footer}>
+            <footer className={styles.postDetailFooter}>
                 <Link to="/" className="btn">← 返回文章列表</Link>
             </footer>
         </article>
