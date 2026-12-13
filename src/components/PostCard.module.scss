@@ -3,6 +3,8 @@
   padding: 24px;
   transition: transform $transition, box-shadow $transition, border-color $transition;
 
+  background: var(--bg-soft);
+
   &:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow);

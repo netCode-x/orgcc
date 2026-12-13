@@ -1,5 +1,13 @@
 .about {
   max-width: 680px;
+
+  /* 加上同样的卡片样式 */
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 40px;
+  margin: 30px auto 60px; /* 注意这里加了 auto，因为 About 限制了宽度，需要水平居中 */
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
 .aboutAvatar {

@@ -1,5 +1,12 @@
 .home {
   /* 这里的根类名保持不变 */
+  background: var(--bg); /* 卡片本身是白底（暗黑模式下是深色） */
+  border-radius: 20px;   /* 圆角，更具现代感 */
+  padding: 40px;         /* 内边距，让内容不贴边 */
+  margin-top: 30px;      /* 距离上方导航栏的间距 */
+  margin-bottom: 60px;   /* 距离下方 Footer 的间距 */
+  box-shadow: var(--shadow); /* 使用全局定义的阴影变量 */
+  border: 1px solid var(--border); /* 极细的边框，增加质感 */
 }
 
 .homeHero {
